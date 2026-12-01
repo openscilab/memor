@@ -1,4 +1,5 @@
 from memor.tokens_estimator import openai_tokens_estimator_gpt_3_5, openai_tokens_estimator_gpt_4, universal_tokens_estimator
+from memor.keywords import PROGRAMMING_LANGUAGES, PROGRAMMING_LANGUAGES_KEYWORDS
 
 TEST_CASE_NAME = "Token Estimators tests"
 
@@ -82,3 +83,7 @@ def test_openai_tokens_estimator_with_newlines():
 def test_openai_tokens_estimator_with_gpt4_model():
     message = "This is a test sentence that should be counted properly even with GPT-4. I am making it longer to test the model."
     assert openai_tokens_estimator_gpt_4(message) == 45
+
+
+def test_programming_languages_keywords():
+    assert PROGRAMMING_LANGUAGES_KEYWORDS == set().union(*PROGRAMMING_LANGUAGES.values())
