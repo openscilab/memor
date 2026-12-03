@@ -53,6 +53,34 @@ class ReasoningSegment:
         _validate_string(text, "text")
         self._text = text
 
+    @staticmethod
+    def _validate_extract_json(json_object: Union[str, Dict[str, Any]]) -> Dict[str, str]:
+        """
+        Validate and extract JSON object.
+
+        :param json_object: JSON object
+        """
+        try:
+            result = dict()
+            if isinstance(json_object, str):
+                loaded_obj = json.loads(json_object)
+            else:
+                loaded_obj = json_object.copy()
+            result["text"] = loaded_obj["text"]
+        except Exception:
+            raise MemorValidationError(INVALID_REASONING_STRUCTURE_MESSAGE)
+        _validate_string(result["text"], "text")
+        return result
+
+    def from_json(self, json_object: Union[str, Dict[str, Any]]) -> None:
+        """
+        Load attributes from the JSON object.
+
+        :param json_object: JSON object
+        """
+        data = self._validate_extract_json(json_object)
+        self._text = data["text"]
+
     def to_dict(self) -> Dict[str, str]:
         """Convert the reasoning segment to a dictionary."""
         return {
@@ -140,7 +168,9 @@ class Reasoning:
                 loaded_obj = json_object.copy()
             segments = []
             for segment in loaded_obj["segments"]:
-                segments.append(ReasoningSegment(text=segment["text"]))
+                reasoning_segment = ReasoningSegment()
+                reasoning_segment.from_json(segment)
+                segments.append(reasoning_segment)
         except Exception:
             raise MemorValidationError(INVALID_REASONING_STRUCTURE_MESSAGE)
         self._segments = segments

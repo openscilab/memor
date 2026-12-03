@@ -78,6 +78,11 @@ def test_equality_reasoning_segment():
     assert repr(segment) == "ReasoningSegment(text=Step 1.)"
     assert segment.to_json() == segment.to_dict()
 
+    restored_segment = ReasoningSegment()
+    restored_segment.from_json(json.dumps(segment.to_json()))
+    assert restored_segment == segment
+
+
 def test_equality_reasoning():
     segment = ReasoningSegment(text="Step 1.")
     reasoning = Reasoning(segments=[segment])
