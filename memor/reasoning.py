@@ -2,7 +2,7 @@
 """Reasoning class."""
 from typing import List, Dict, Union, Any, Optional
 import json
-from .params import INVALID_REASONING_STRUCTURE_MESSAGE
+from .params import INVALID_REASONING_STRUCTURE_MESSAGE, INVALID_REASONING_SEGMENT_MESSAGE
 from .errors import MemorValidationError
 from .functions import _validate_string, _validate_list_of
 
@@ -119,7 +119,8 @@ class Reasoning:
 
         :param segment: reasoning segment
         """
-        _validate_list_of([segment], "segment", ReasoningSegment, "`ReasoningSegment`")
+        if not isinstance(segment, ReasoningSegment):
+            raise MemorValidationError(INVALID_REASONING_SEGMENT_MESSAGE)
         self._segments.append(segment)
 
     def from_json(self, json_object: Union[str, Dict[str, Any]]) -> None:

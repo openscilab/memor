@@ -34,7 +34,7 @@ def test_add_segment1():
 
 def test_add_segment2():
     reasoning = Reasoning()
-    with pytest.raises(MemorValidationError, match=r"Invalid value. `segment` must be a list of `ReasoningSegment`."):
+    with pytest.raises(MemorValidationError, match=r"Invalid reasoning segment. It must be an instance of `ReasoningSegment`."):
         reasoning.add_segment("Step 1.")
 
 
