@@ -36,6 +36,10 @@ class ReasoningSegment:
             return self._text == other_segment._text
         return False
 
+    def __str__(self) -> str:
+        """Return the reasoning segment text."""
+        return self._text
+
     def __repr__(self) -> str:
         """Return string representation of ReasoningSegment."""
         return "ReasoningSegment(text={text})".format(text=self._text)
