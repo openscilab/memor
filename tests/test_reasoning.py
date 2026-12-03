@@ -70,7 +70,15 @@ def test_json4():
         reasoning.from_json({"segments": [{"text": 2}]})
 
 
-def test_equality_reasoning_segment():
+def test_json5():
+    reasoning = Reasoning(segments=[ReasoningSegment(text="Step 1.")])
+    data = reasoning.to_json()
+    data["segments"][0]["text"] = "Changed"
+
+    assert reasoning.segments[0].text == "Step 1."
+
+
+def test_equality1():
     segment = ReasoningSegment(text="Step 1.")
     assert segment == ReasoningSegment(text="Step 1.")
     assert segment != "Step 1."
@@ -83,7 +91,7 @@ def test_equality_reasoning_segment():
     assert restored_segment == segment
 
 
-def test_equality_reasoning():
+def test_equality2():
     segment = ReasoningSegment(text="Step 1.")
     reasoning = Reasoning(segments=[segment])
     assert reasoning == Reasoning(segments=[ReasoningSegment(text="Step 1.")])

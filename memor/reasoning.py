@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Reasoning class."""
 from typing import List, Dict, Union, Any, Optional
+import copy
 import json
 from .params import INVALID_REASONING_STRUCTURE_MESSAGE, INVALID_REASONING_SEGMENT_MESSAGE
 from .errors import MemorValidationError
@@ -183,8 +184,8 @@ class Reasoning:
         }
 
     def to_json(self) -> Dict[str, Any]:
-        """Convert the reasoning to a JSON object."""
-        return self.to_dict()
+        """Convert the reasoning to an independent JSON object."""
+        return copy.deepcopy(self.to_dict())
 
     @property
     def segments(self) -> List[ReasoningSegment]:
