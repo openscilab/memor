@@ -1037,3 +1037,24 @@ def test_reasoning3():
     assert response.reasoning == reasoning
     response.update_reasoning(None)
     assert response.reasoning is None
+
+
+def test_reasoning_update_validation_and_json_round_trip():
+    response = Response(message="I am fine.")
+    reasoning = Reasoning(segments=[ReasoningSegment(text="Step 1.")])
+
+    response.update_reasoning(reasoning)
+    assert response.reasoning is reasoning
+    response.update_reasoning(None)
+    assert response.reasoning is None
+    response.update_reasoning("Step 1.")
+    assert response.reasoning.text == "Step 1."
+
+    with pytest.raises(MemorValidationError, match=r"Invalid reasoning. It must be an instance of `Reasoning` or a string."):
+        response.update_reasoning(1)
+
+    data = response.to_json()
+    assert data["reasoning"] == {"type": "Reasoning", "segments": [{"type": "ReasoningSegment", "text": "Step 1."}]}
+    restored_response = Response()
+    restored_response.from_json(data)
+    assert restored_response.reasoning == response.reasoning
