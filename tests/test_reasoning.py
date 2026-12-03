@@ -69,3 +69,16 @@ def test_json4():
     with pytest.raises(MemorValidationError, match=r"Invalid reasoning structure. It should be a JSON object with proper fields."):
         reasoning.from_json({"segments": [{"text": 2}]})
 
+
+def test_equality_and_json_representation():
+    segment = ReasoningSegment(text="Step 1.")
+    assert segment == ReasoningSegment(text="Step 1.")
+    assert segment != "Step 1."
+    assert repr(segment) == "ReasoningSegment(text=Step 1.)"
+    assert segment.to_json() == segment.to_dict()
+
+    reasoning = Reasoning(segments=[segment])
+    assert reasoning == Reasoning(segments=[ReasoningSegment(text="Step 1.")])
+    assert reasoning != "Step 1."
+    assert reasoning.to_json() == reasoning.to_dict()
+
