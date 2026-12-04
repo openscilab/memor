@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Reasoning class."""
 from typing import List, Dict, Union, Any, Optional
+import copy
 import json
-from .params import INVALID_REASONING_STRUCTURE_MESSAGE
+from .params import INVALID_REASONING_STRUCTURE_MESSAGE, INVALID_REASONING_SEGMENT_MESSAGE
 from .errors import MemorValidationError
 from .functions import _validate_string, _validate_list_of
 
@@ -36,6 +37,10 @@ class ReasoningSegment:
             return self._text == other_segment._text
         return False
 
+    def __str__(self) -> str:
+        """Return the reasoning segment text."""
+        return self._text
+
     def __repr__(self) -> str:
         """Return string representation of ReasoningSegment."""
         return "ReasoningSegment(text={text})".format(text=self._text)
@@ -48,6 +53,34 @@ class ReasoningSegment:
         """
         _validate_string(text, "text")
         self._text = text
+
+    @staticmethod
+    def _validate_extract_json(json_object: Union[str, Dict[str, Any]]) -> Dict[str, str]:
+        """
+        Validate and extract JSON object.
+
+        :param json_object: JSON object
+        """
+        try:
+            result = dict()
+            if isinstance(json_object, str):
+                loaded_obj = json.loads(json_object)
+            else:
+                loaded_obj = json_object.copy()
+            result["text"] = loaded_obj["text"]
+        except Exception:
+            raise MemorValidationError(INVALID_REASONING_STRUCTURE_MESSAGE)
+        _validate_string(result["text"], "text")
+        return result
+
+    def from_json(self, json_object: Union[str, Dict[str, Any]]) -> None:
+        """
+        Load attributes from the JSON object.
+
+        :param json_object: JSON object
+        """
+        data = self._validate_extract_json(json_object)
+        self._text = data["text"]
 
     def to_dict(self) -> Dict[str, str]:
         """Convert the reasoning segment to a dictionary."""
@@ -119,7 +152,8 @@ class Reasoning:
 
         :param segment: reasoning segment
         """
-        _validate_list_of([segment], "segment", ReasoningSegment, "`ReasoningSegment`")
+        if not isinstance(segment, ReasoningSegment):
+            raise MemorValidationError(INVALID_REASONING_SEGMENT_MESSAGE)
         self._segments.append(segment)
 
     def from_json(self, json_object: Union[str, Dict[str, Any]]) -> None:
@@ -135,7 +169,9 @@ class Reasoning:
                 loaded_obj = json_object.copy()
             segments = []
             for segment in loaded_obj["segments"]:
-                segments.append(ReasoningSegment(text=segment["text"]))
+                reasoning_segment = ReasoningSegment()
+                reasoning_segment.from_json(segment)
+                segments.append(reasoning_segment)
         except Exception:
             raise MemorValidationError(INVALID_REASONING_STRUCTURE_MESSAGE)
         self._segments = segments
@@ -149,7 +185,7 @@ class Reasoning:
 
     def to_json(self) -> Dict[str, Any]:
         """Convert the reasoning to a JSON object."""
-        return self.to_dict()
+        return copy.deepcopy(self.to_dict())
 
     @property
     def segments(self) -> List[ReasoningSegment]:
