@@ -184,7 +184,7 @@ class Reasoning:
         }
 
     def to_json(self) -> Dict[str, Any]:
-        """Convert the reasoning to an independent JSON object."""
+        """Convert the reasoning to a JSON object."""
         return copy.deepcopy(self.to_dict())
 
     @property
