@@ -72,7 +72,7 @@ def test_json4():
 
 def test_json5():
     segment = ReasoningSegment()
-    with pytest.raises(MemorValidationError, match=r"Invalid reasoning structure. It should be a JSON object with proper fields."):
+    with pytest.raises(MemorValidationError, match=r"Invalid reasoning segment structure. It should be a str or a JSON object with proper fields."):
         segment.from_json({"invalid": "structure"})
 
 
