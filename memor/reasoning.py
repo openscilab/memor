@@ -3,7 +3,8 @@
 from typing import List, Dict, Union, Any, Optional
 import copy
 import json
-from .params import INVALID_REASONING_STRUCTURE_MESSAGE, INVALID_REASONING_SEGMENT_MESSAGE
+from .params import INVALID_REASONING_STRUCTURE_MESSAGE
+from .params import INVALID_REASONING_SEGMENT_MESSAGE, INVALID_REASONING_SEGMENTS_STRUCTURE_MESSAGE
 from .errors import MemorValidationError
 from .functions import _validate_string, _validate_list_of
 
@@ -69,7 +70,7 @@ class ReasoningSegment:
                 loaded_obj = json_object.copy()
             result["text"] = loaded_obj["text"]
         except Exception:
-            raise MemorValidationError(INVALID_REASONING_STRUCTURE_MESSAGE)
+            raise MemorValidationError(INVALID_REASONING_SEGMENTS_STRUCTURE_MESSAGE)
         _validate_string(result["text"], "text")
         return result
 

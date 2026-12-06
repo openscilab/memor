@@ -32,6 +32,7 @@ INVALID_TEMPLATE_STRUCTURE_MESSAGE = "Invalid template structure. It should be a
 INVALID_PROMPT_STRUCTURE_MESSAGE = "Invalid prompt structure. It should be a JSON object with proper fields."
 INVALID_RESPONSE_STRUCTURE_MESSAGE = "Invalid response structure. It should be a JSON object with proper fields."
 INVALID_REASONING_STRUCTURE_MESSAGE = "Invalid reasoning structure. It should be a JSON object with proper fields."
+INVALID_REASONING_SEGMENTS_STRUCTURE_MESSAGE = "Invalid reasoning segment structure. It should be a str or a JSON object with proper fields."
 INVALID_SESSION_STRUCTURE_MESSAGE = "Invalid session structure. It should be a JSON object with proper fields."
 INVALID_RENDER_FORMAT_MESSAGE = "Invalid render format. It must be an instance of RenderFormat enum."
 INVALID_TEMPLATE_ENGINE_MESSAGE = "Invalid template engine. It must be an instance of TemplateEngine enum."
