@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `ReasoningSegment` class
 - `Response` class `reasoning` property
 ### Changed
+- `README.md` updated
 - `Python 3.15` added to `test.yml`
 - Build system modified
 - Test system modified
