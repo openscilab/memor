@@ -237,6 +237,52 @@ response.render()
 
 
 
+### Reasoning
+The `Reasoning` class stores model reasoning as an ordered list of `ReasoningSegment` objects, each containing a piece of text. Both classes support JSON serialization. A `Reasoning` object can be attached to a `Response` through its `reasoning` parameter.
+
+```py
+from memor import Reasoning, ReasoningSegment, Response
+reasoning = Reasoning(segments=[ReasoningSegment(text="Start with 3 apples.")])
+reasoning.add_segment(ReasoningSegment(text="Eating one leaves 2 apples."))
+response = Response(message="2 apples remain.", reasoning=reasoning)
+print(reasoning.text)
+# Start with 3 apples.
+# Eating one leaves 2 apples.
+```
+
+#### Parameters
+
+| **Name**          | **Type**                | **Description**                                      |
+| ----------------- | ----------------------- | -----------------------------------------------------|
+| `segments`        | `List[ReasoningSegment]`| Ordered list of reasoning segments.                  |
+
+#### Methods
+
+| **Method**              | **Description**                           |
+| ----------------------- | ----------------------------------------- |
+| `add_segment`           | Append a reasoning segment                |
+| `update_segments`       | Replace all reasoning segments            |
+| `to_json` / `from_json` | Serialize or deserialize the object       |
+| `to_dict`               | Convert the object to a Python dictionary |
+
+### ReasoningSegment
+The `ReasoningSegment` class represents a single piece of reasoning text.
+
+#### Parameters
+
+| **Name**      | **Type**  | **Description**                    |
+| ------------- | --------- | ---------------------------------- |
+| `text`        | `str`     | The segment text.                  |
+
+#### Methods
+
+| **Method**              | **Description**                           |
+| ----------------------- | ----------------------------------------- |
+| `update_text`           | Update the segment text                   |
+| `to_json` / `from_json` | Serialize or deserialize the object       |
+| `to_dict`               | Convert the object to a Python dictionary |
+
+
 ### Prompt Templates
 The `PromptTemplate` class provides a structured interface for managing, storing, and customizing text prompt templates used in prompt engineering tasks. This class supports template versioning, metadata tracking, file-based persistence, and integration with preset template formats. It is a core component of the memor library, designed to facilitate reproducible and organized prompt workflows for LLMs.
 
