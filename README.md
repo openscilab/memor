@@ -151,11 +151,11 @@ prompt.render()
 | `clear_responses`                               | Remove all responses from the prompt                                   |
 | `select_response`                               | Mark a specific response as selected to be included in memory          |
 | `update_template`                               | Update the rendering template                                          |
-| `update_responses`                              | Replace all responses                                                  |
+| `update_responses`                              | Update all responses                                                  |
 | `update_message`                                | Update the prompt text                                                 |
 | `update_message_from_xml`                       | Update the prompt text from XML                                        |
-| `update_role`                                   | Change the prompt role                                                 |
-| `update_tokens`                                 | Set a custom token count                                               |
+| `update_role`                                   | Update the prompt role                                                 |
+| `update_tokens`                                 | Update the token count                                               |
 | `to_json` / `from_json`                         | Serialize or deserialize the prompt data                               |
 | `to_dict`                                       | Convert the object to a Python dictionary                              |
 | `save` / `load`                                 | Save or load prompt from file                                          |
@@ -210,19 +210,19 @@ response.render()
 | **Method**                                      | **Description**                                                          |
 | ----------------------------------------------- | ------------------------------------------------------------------------ |
 | `update_score`                                  | Update the response score                                                |
-| `update_temperature`                            | Set the generation temperature                                           |
-| `update_top_k`                                  | Set the top-k value                                                      |
-| `update_top_p`                                  | Set the top-p value                                                      |
-| `update_model`                                  | Set the model name or enum                                               |
-| `update_gpu`                                    | Set the GPU model identifier                                             |
-| `update_seed`                                   | Set the inference random seed                                            |
-| `update_inference_time`                         | Set the inference time in seconds                                        |
-| `update_finish_reason`                          | Set the generation finish reason                                         |
-| `update_reasoning`                              | Set the model reasoning                                                  |
+| `update_temperature`                            | Update the generation temperature                                           |
+| `update_top_k`                                  | Update the top-k value                                                      |
+| `update_top_p`                                  | Update the top-p value                                                      |
+| `update_model`                                  | Update the model name or enum                                               |
+| `update_gpu`                                    | Update the GPU model identifier                                             |
+| `update_seed`                                   | Update the inference random seed                                            |
+| `update_inference_time`                         | Update the inference time in seconds                                        |
+| `update_finish_reason`                          | Update the generation finish reason                                         |
+| `update_reasoning`                              | Update the model reasoning                                                  |
 | `update_message`                                | Update the response message                                              |
 | `update_message_from_xml`                       | Update the response message from XML                                     |
 | `update_role`                                   | Update the sender role                                                   |
-| `update_tokens`                                 | Set the number of tokens                                                 |
+| `update_tokens`                                 | Update the number of tokens                                                 |
 | `to_json` / `from_json`                         | Serialize or deserialize to/from JSON                                    |
 | `to_dict`                                       | Convert the object to a Python dictionary                                |
 | `save` / `load`                                 | Save or load the response to/from a file                                 |
@@ -261,7 +261,7 @@ print(reasoning.text)
 | **Method**              | **Description**                           |
 | ----------------------- | ----------------------------------------- |
 | `add_segment`           | Append a reasoning segment                |
-| `update_segments`       | Replace all reasoning segments            |
+| `update_segments`       | Update all reasoning segments            |
 | `to_json` / `from_json` | Serialize or deserialize the object       |
 | `to_dict`               | Convert the object to a Python dictionary |
 
@@ -390,7 +390,7 @@ print("Estimated tokens:", tokens)
 | `remove_message_by_index`                                         | Remove a message by numeric index                             |
 | `remove_message_by_id`                                            | Remove a message by its unique ID                             |
 | `update_title`                                                    | Update the title of the session                               |
-| `update_messages`                                                 | Replace all messages and optionally update their status list  |
+| `update_messages`                                                 | Update all messages and optionally their status list  |
 | `update_messages_status`                                          | Update the message status without changing the content        |
 | `clear_messages`                                                  | Remove all messages from the session                          |
 | `get_message`                                                     | Retrieve a message by index, slice, or ID                     |
