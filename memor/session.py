@@ -211,9 +211,9 @@ class Session:
 
         :param message_id: message id
         """
-        for index, message in enumerate(self._messages):
+        for message in self._messages:
             if message.id == message_id:
-                return self.get_message_by_index(index=index)
+                return message
 
     def get_message(self, identifier: Union[int, slice, str]) -> Optional[Union[Prompt, Response, List[Union[Prompt, Response]]]]:
         """
