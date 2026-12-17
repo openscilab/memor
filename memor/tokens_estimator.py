@@ -94,13 +94,9 @@ def universal_tokens_estimator(message: str) -> int:
     message = _preprocess_message(message, is_code)
     tokens = _tokenize_message(message)
 
-    return sum(
-        _count_code_tokens(
-            token,
-            PROGRAMMING_LANGUAGES_KEYWORDS) if is_code else _count_text_tokens(
-            token,
-            COMMON_PREFIXES,
-            COMMON_SUFFIXES) for token in tokens)
+    if is_code:
+        return sum(_count_code_tokens(token, PROGRAMMING_LANGUAGES_KEYWORDS) for token in tokens)
+    return sum(_count_text_tokens(token, COMMON_PREFIXES, COMMON_SUFFIXES) for token in tokens)
 
 
 def _openai_tokens_estimator(text: str) -> int:
