@@ -504,10 +504,9 @@ class Session:
             message_type = json_data.get("type")
             if message_type == "Prompt":
                 message = Prompt()
-                message.from_json(json_data)
             else:
                 message = Response()
-                message.from_json(json_data)
+            message.from_json(json_data)
             messages.append(message)
             messages_status.append(row["status"])
         self._messages = messages
