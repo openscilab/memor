@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Prompt` class `select_response` method modified
 - `Prompt` class `update_responses` method modified
 - `Session` class `get_message_by_id` method modified
+- `Session` class `from_dataframe` method modified
 - Programming languages keywords modified
 - Token estimator modified
 ## [1.4] - 2026-10-05
