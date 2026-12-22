@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Build system modified
 - Test system modified
 - Selected response bug fixed
+- `Message` class shallow copy bug fixed
 - `Prompt` class `remove_response` method modified
 - `Prompt` class `clear_responses` method modified
 - `Prompt` class `select_response` method modified
