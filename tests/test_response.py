@@ -880,6 +880,17 @@ def test_copy2():
     assert id(response1) != id(response2) and response1.id != response2.id
 
 
+def test_copy3():
+    response1 = Response(reasoning=Reasoning(segments=[ReasoningSegment(text="Step 1.")]))
+    response1.set_size_warning(threshold=500)
+    response2 = copy.copy(response1)
+    response2.reasoning.segments[0].update_text("Changed step.")
+    response2.reset_size_warning()
+    assert response1.reasoning.text == "Step 1."
+    assert response1.warnings["size"]["enable"]
+    assert response1.warnings["size"]["threshold"] == 500
+
+
 def test_str():
     response = Response(message="I am fine.", model=LLMModel.OpenAI.GPT_4, temperature=0.5, role=Role.USER, score=0.8)
     assert str(response) == response.message
