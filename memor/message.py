@@ -59,7 +59,7 @@ class Message(ABC):
         """
         _class = self.__class__
         result = _class.__new__(_class)
-        result.__dict__.update(self.__dict__)
+        result.__dict__.update(copy.deepcopy(self.__dict__))
         result.regenerate_id()
         return result
 
