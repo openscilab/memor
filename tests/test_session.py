@@ -1079,6 +1079,13 @@ def test_getitem8():
         _ = session.get_message(3.5)
 
 
+def test_getitem9():
+    prompt = Prompt(message="Hello, how are you?", role=Role.USER)
+    response = Response(message="I am fine.")
+    session = Session(messages=[prompt, response], title="session")
+    assert session.get_message_by_id("None") is None
+
+
 def test_estimated_tokens1():
     prompt = Prompt(message="Hello, how are you?", role=Role.USER)
     response = Response(message="I am fine.")
