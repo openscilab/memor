@@ -214,6 +214,7 @@ class Session:
         for message in self._messages:
             if message.id == message_id:
                 return message
+        return None
 
     def get_message(self, identifier: Union[int, slice, str]) -> Optional[Union[Prompt, Response, List[Union[Prompt, Response]]]]:
         """

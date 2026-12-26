@@ -348,9 +348,7 @@ class Prompt(Message):
             else:
                 if len(self.responses) > 0 and isinstance(self.responses[0], Response):
                     format_kwargs.update({"response": self.responses[0].to_json()})
-            responses_dicts = []
-            for _, response in enumerate(self._responses):
-                responses_dicts.append(response.to_json())
+            responses_dicts = [response.to_json() for response in self._responses]
             format_kwargs.update({"responses": responses_dicts})
             content = self._template.render(context=format_kwargs)
             prompt_dict = self.to_dict()
