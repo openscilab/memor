@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Test system modified
 - Selected response bug fixed
 - `Message` class shallow copy bug fixed
+- `Message` class `_save_json` method modified
 - `Prompt` class `remove_response` method modified
 - `Prompt` class `clear_responses` method modified
 - `Prompt` class `select_response` method modified
@@ -23,6 +24,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Prompt` class `render` method modified
 - `Session` class `get_message_by_id` method modified
 - `Session` class `from_dataframe` method modified
+- `Session` class `save` method modified
+- `PromptTemplate` class `save` method modified
 - Programming languages keywords modified
 - Token estimator modified
 ## [1.4] - 2026-10-05
