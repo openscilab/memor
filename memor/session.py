@@ -354,15 +354,12 @@ class Session:
 
         :param file_path: session file path
         """
-        result = {"status": True, "message": DATA_SAVE_SUCCESS_MESSAGE}
         try:
             with open(file_path, "w") as file:
-                data = self.to_json()
-                json.dump(data, file)
+                json.dump(self.to_json(), file)
+            return {"status": True, "message": DATA_SAVE_SUCCESS_MESSAGE}
         except Exception as e:
-            result["status"] = False
-            result["message"] = str(e)
-        return result
+            return {"status": False, "message": str(e)}
 
     def load(self, file_path: str) -> None:
         """

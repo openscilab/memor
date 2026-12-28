@@ -140,14 +140,12 @@ class Message(ABC):
         :param file_path: message file path
         :param data: data
         """
-        result = {"status": True, "message": DATA_SAVE_SUCCESS_MESSAGE}
         try:
             with open(file_path, "w") as file:
                 json.dump(data, file)
+            return {"status": True, "message": DATA_SAVE_SUCCESS_MESSAGE}
         except Exception as e:
-            result["status"] = False
-            result["message"] = str(e)
-        return result
+            return {"status": False, "message": str(e)}
 
     @staticmethod
     @abstractmethod
