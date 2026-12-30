@@ -4,7 +4,7 @@ import os
 import sys
 import codecs
 Failed = 0
-MEMOR_VERSION = "1.4"
+MEMOR_VERSION = "1.5"
 
 
 SETUP_ITEMS = [
