@@ -87,6 +87,7 @@ body:
       label: Memor version
       description: Which version of Memor are you using?
       options:
+        - Memor 1.5
         - Memor 1.4
         - Memor 1.3
         - Memor 1.2
